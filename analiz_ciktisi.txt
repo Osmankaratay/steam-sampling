@@ -1,0 +1,56 @@
+================================================================================
+İST-309-02 ÖRNEKLEME ÖDEVİ — HAM ANALİZ ÇIKTILARI (3 KATEGORİ, SEED = 42)
+================================================================================
+
+[1] VERİ TEMİZLEME VE KİTLE ÖZETİ
+  - Ham veri seti (FronkonGames/steam-games-dataset): Kalan = 156.468 | Elenen = 0
+  - Mükerrer ve geçersiz AppID temizliği: Kalan = 156.468 | Elenen = 0
+  - 2015–2025 yayın yılı filtresi: Kalan = 118.711 | Elenen = 37.757
+  - Ücretli oyun filtresi (Price > 0 USD): Kalan = 92.733 | Elenen = 25.978
+  - Eksiksiz inceleme verisi filtresi (Positive + Negative >= 1): Kalan = 70.953 | Elenen = 21.780
+  - Ana oyun kategorisi (tabaka) ataması ve oyun-dışı kayıt temizliği: Kalan = 70.083 | Elenen = 870
+  - Hedef 3 oyun kategorisi filtresi (Aksiyon, Macera, RPG): Kalan = 46.981 | Elenen = 23.102
+  - Soru 4–5 hedef tabakası (Rol Yapma (RPG)) N_h mod 3 = 0 kontrolü: Kalan = 46.981 | Elenen = 0
+
+Nihai Kitle Büyüklüğü (N): 46.981 | Tabaka Sayısı (l): 3
+Kitle Toplamı (Y): 293.830,35 USD | Ortalama (Ȳ): 6,2542 USD (S = 12,6896, S^2 = 161,0248)
+Olumlu >= %80 Sayısı (A): 26.073 | Oran (P): 0,554969 (%55,50)
+
+[2] TABAKA PARAMETRELERİ VE NEYMAN DAĞITIMI (SORU 1 & 2)
+Güven Düzeyi: %95 (t = 1,96) | Hoşgörü (d): 0,50 USD | V = 0,06507705
+n_ham = 2.142,1527 -> n = 2.143
+Teorik Varyans (Neyman): 0,065050 | Teorik Varyans (Orantılı): 0,071579
+Tabaka                 N_h        W_h       Ȳ_h       S_h      k_h     n_h    n_or
+Aksiyon             30.389   0,646836    6,3786   14,8547   0,7932   1.700   1.386
+Macera              15.458   0,329027    5,7840    6,8784   0,1868     400     705
+Rol Yapma (RPG)      1.134   0,024137    9,3310   10,0090   0,0199      43      52
+
+[3] TRÖ ÖRNEKLEM SONUÇLARI (SORU 3)
+Tabaka                 N_h    n_h      f_h       ȳ_h      s_h^2    a_h      p_h
+Aksiyon             30.389  1.700   0,0559    6,3134   193,7254    925   0,5441
+Macera              15.458    400   0,0259    5,4209    26,4809    236   0,5900
+Rol Yapma (RPG)      1.134     43   0,0379    8,9807    64,0213     24   0,5581
+ȳ_tb = 6,0841 | v(ȳ_tb) = 0,052828 | sh = 0,2298 | %95 GA: [5,6336 ; 6,5346]
+Ŷ_tb = 285.837,19 | v(Ŷ_tb) = 116.602.028,27 | sh = 10.798,24 | %95 GA: [264.672,64 ; 307.001,75]
+p_tb = 0,559553 | v(p_tb) = 0,00012490 | sh(p_tb) = 0,011176
+Â_tb = 26.288,34 | v(Â_tb) = 275.670,05 | sh(Â_tb) = 525,04
+  [TRÖ — Rol Yapma (RPG) Tabakası (h = 3, N_3 = 1.134, n_3 = 43, f_3 = 0,0379)]
+  ȳ_3 = 8,9807 | v(ȳ_3) = 1,432411 | sh(ȳ_3) = 1,1968 | %95 GA: [6,6349 ; 11,3265]
+  Ŷ_3 = 10.184,11 | v(Ŷ_3) = 1.842.017,78 | sh(Ŷ_3) = 1.357,21 | %95 GA: [7.523,98 ; 12.844,24]
+  p_3 = 0,558140 (a_3 = 24) | v(p_3) = 0,00564924 | sh(p_3) = 0,075161
+  Â_3 = 632,93 | v(Â_3) = 7.264,68 | sh(Â_3) = 85,23
+
+[4] TEK TABAKADA BRÖ SONUÇLARI (SORU 4 — Rol Yapma (RPG))
+N_yeni = 1.134 | Gerçek Ȳ = 9,3310 | Gerçek P = 0,557319 | d = 1,00 | n_yeni = 288
+ȳ = 9,0862 | v(ȳ) = 0,254443 | sh = 0,5044 | %95 GA: [8,0975 ; 10,0749]
+Ŷ = 10.303,77 | v(Ŷ) = 327.202,44 | sh = 572,02 | %95 GA: [9.182,62 ; 11.424,92]
+p = 0,579861 (a = 167) | v(p) = 0,00063327 | sh(p) = 0,025165 | 1/(2n) = 0,001736 | %95 GA: [0,528802 ; 0,630921]
+Â = 657,56 | v(Â) = 814,36 | sh(Â) = 28,54
+
+[5] SİSTEMATİK ÖRNEKLEME k = 3, BAŞLANGIÇ = 2. BİRİM (SORU 5 — Rol Yapma (RPG))
+N_yeni = 1.134 | k = 3 | Başlangıç = (k+1)/2 = 2 | n_sis = 378
+ȳ_sis = 9,4424 | Ŷ_sis = 10.707,69
+3 Örneklem Ortalamaları = (9,9779 ; 9,4424 ; 8,5727) | E(ȳ_sis) = 9,3310
+V(ȳ_sis) = 0,335297 | SH(ȳ_sis) = 0,5790
+V(Ŷ_sis) = 431.177,32 | SH(Ŷ_sis) = 656,64
+S_iç^2 = 100,0220 vs S^2 = 100,1810 | ρ_iç = 0,000706 | V_BRÖ(n=378) = 0,176686

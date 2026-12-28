@@ -5,6 +5,17 @@ Run `python compare.py` offline to reconstruct both allocations from the rounded
 
 Optional data refresh with Python 3.10+, pandas 2+ and requests: run `python prepare.py`. Adapted from Appendix A. Downloads the [live CSV](https://huggingface.co/datasets/FronkonGames/steam-games-dataset) and prints group statistics. The source changes over time. Record the revision before comparing against the report.
 
-## Reproduction notes
-This portfolio version was reconstructed from my coursework with AI assistance. The original project files are not included.
-Allocation arithmetic was checked offline. The live data refresh has not been run.
+## Run the full coursework analysis
+[Study report](report.pdf) · [Numerical results](analiz_ciktisi.txt) · [Samples and figures](samples-and-figures.zip)
+
+The primary script is now [steam_analiz.py](steam_analiz.py). Install numpy, pandas and matplotlib and run `python steam_analiz.py` in a working copy. Keep steam_kitle_2015_2025.csv and temizleme_ozeti.json beside the script. The offline run regenerates results, three samples and charts with seed 42. The numerical text output was checked against the submitted results. The optional --refresh flag requires requests and replaces the local snapshot.
+
+| Design | Population | Observations |
+|---|---|---:|
+| Stratified | Three genres | 2,143 |
+| Simple random | RPG only | 288 |
+| Systematic | RPG only | 378 |
+
+The RPG results apply only to that genre. The archive preserves the submitted samples and plots independently of subsequent runs. The supplied report builder rapor_olustur.py uses python-docx, lxml, pypdf and a Windows Chrome path for PDF export. Run the full analysis first. The report builder was not retested.
+
+Student number removed. The online dependency is loaded only for downloads and temporary filenames are unique. The earlier compare.py and prepare.py are supplementary examples adapted with AI assistance.

@@ -1,0 +1,49 @@
+{
+  "raw_count": 156468,
+  "cleaning_log": [
+    {
+      "adim": "Ham veri seti (FronkonGames/steam-games-dataset)",
+      "kalan": 156468,
+      "elenen": 0
+    },
+    {
+      "adim": "Mükerrer ve geçersiz AppID temizliği",
+      "kalan": 156468,
+      "elenen": 0
+    },
+    {
+      "adim": "2015–2025 yayın yılı filtresi",
+      "kalan": 118711,
+      "elenen": 37757
+    },
+    {
+      "adim": "Ücretli oyun filtresi (Price > 0 USD)",
+      "kalan": 92733,
+      "elenen": 25978
+    },
+    {
+      "adim": "Eksiksiz inceleme verisi filtresi (Positive + Negative >= 1)",
+      "kalan": 70953,
+      "elenen": 21780
+    },
+    {
+      "adim": "Ana oyun kategorisi (tabaka) ataması ve oyun-dışı kayıt temizliği",
+      "kalan": 70083,
+      "elenen": 870
+    },
+    {
+      "adim": "Hedef 3 oyun kategorisi filtresi (Aksiyon, Macera, RPG)",
+      "kalan": 46981,
+      "elenen": 23102
+    },
+    {
+      "adim": "Soru 4–5 hedef tabakası (Rol Yapma (RPG)) N_h mod 3 = 0 kontrolü",
+      "kalan": 46981,
+      "elenen": 0
+    }
+  ],
+  "target_stratum": "Rol Yapma (RPG)",
+  "target_raw_Nh": 1134,
+  "mod3_removed_count": 0,
+  "mod3_removed_games": []
+}
