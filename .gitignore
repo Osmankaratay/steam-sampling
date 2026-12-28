@@ -1,0 +1,9 @@
+.env*
+*.pem
+*credentials*.json
+*.sav
+*.xlsx
+.Rhistory
+.RData
+__pycache__/
+*.jsonl
